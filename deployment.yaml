@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voyage-analytics-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: voyage-analytics-api
+  template:
+    metadata:
+      labels:
+        app: voyage-analytics-api
+    spec:
+      containers:
+        - name: voyage-analytics-api
+          image: voyage-analytics-api:v2
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
